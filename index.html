@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Character encoding - tells browser how to read the text -->
+    <meta charset="UTF-8">
+    
+    <!-- Viewport - makes website look good on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Description - describes what this webpage is about. just for the search engine-->
+    <meta name="description" content="Personal CV website showcasing my education, skills, and professional experience">
+    
+    <!-- Page Title - appears in browser tab -->
+    <title> Makan Mbodi - Personal CV</title>
+    
+    <!-- Favicon - small icon in browser tab -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+    
+    <style>
+        /* ========== BASIC RESET ========== */
+        /* Removes default spacing from everything */
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ========== BODY STYLES ========== */
+        /* Tag selector - applies to entire page */
+        body {
+            font-family: Georgia, serif;  /* Font for home page */
+            background-color: #f0f0f0;
+            padding: 20px;
+        }
+
+        /* ========== NAVIGATION MENU ========== */
+        nav {
+            background-color: #333;
+            padding: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Removes bullet points from navigation list */
+        nav ul {
+            list-style: none;
+        }
+
+        /* Makes navigation items appear side by side */
+        nav li {
+            display: inline-block;
+            margin-right: 10px;
+            background-color: #555;
+            border-radius: 5px;
+        }
+
+        /* Styles all links the same way */
+        nav a {
+            font-family: Arial, sans-serif;  /* Same font for all links */
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: block;
+        }
+
+        /* Class selector - makes Top and Bottom links bold */
+        .bold-link {
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            background-color: #777;
+        }
+
+        /* ========== HEADERS ========== */
+        h1 {
+            color: #333;
+            margin: 20px 0;
+        }
+
+        /* All h2 tags are italic */
+        h2 {
+            font-style: italic;
+            color: #555;
+            margin: 20px 0 10px 0;
+        }
+
+        /* All h3 tags have background */
+        h3 {
+            background-color: #e0e0e0;
+            padding: 10px;
+            margin: 15px 0;
+        }
+
+        /* ========== PARAGRAPHS ========== */
+        /* All paragraphs have these base styles */
+        p {
+            text-indent: 30px;        /* Red line - 30px indent */
+            line-height: 30px;        /* Line spacing - 30px */
+            text-align: justify;      /* Alignment in width */
+            margin-bottom: 15px;
+        }
+
+        /* Class selector - removes indent from second paragraph */
+        .no-indent {
+            text-indent: 0;
+        }
+
+        /* Class selectors - different paragraph styles */
+        .para1 {
+            font-size: 16px;
+            color: #333;
+            font-family: Georgia, serif;
+        }
+
+        .para2 {
+            font-size: 18px;
+            color: #555;
+            font-family: Arial, sans-serif;
+        }
+
+        .para3 {
+            font-size: 17px;
+            color: #666;
+            font-family: Verdana, sans-serif;
+        }
+
+        /* ========== IMAGES ========== */
+        /* Tag selector - all images have 3px border */
+        img {
+            border: 3px solid;
+            margin: 10px 0;
+        }
+
+        /* Class selectors - different colors and sizes for images */
+        .profile-photo {
+            float: left;              /* Floats to left side */
+            width: 200px;
+            height: 240px;
+            margin-right: 20px;
+            margin-bottom: 20px;
+            border-color: #3498db;    /* Blue border */
+        }
+
+        .img-red {
+            border-color: #e74c3c;    /* Red border */
+            width: 300px;
+            height: 200px;
+        }
+
+        .img-green {
+            border-color: #27ae60;    /* Green border */
+            width: 250px;
+            height: 180px;
+        }
+
+        .img-blue {
+            border-color: #2980b9;    /* Blue border */
+            width: 280px;
+            height: 190px;
+        }
+
+        .img-purple {
+            border-color: #8e44ad;    /* Purple border */
+            width: 320px;
+            height: 210px;
+        }
+
+        .img-orange {
+            border-color: #e67e22;    /* Orange border */
+            width: 260px;
+            height: 170px;
+        }
+
+        /* ========== LISTS ========== */
+        /* Ordered list with lowercase letters as markers */
+        ol {
+            list-style-type: lower-alpha;  /* a, b, c, etc. */
+            text-align: justify;
+            margin: 15px 0;
+            padding-left: 40px;
+        }
+
+        /* Unordered (bulleted) list */
+        ul.content-list {
+            text-align: justify;
+            margin: 15px 0;
+            padding-left: 40px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        /* ========== LINKS ========== */
+        a {
+            font-family: Arial, sans-serif;
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+
+        /* ========== CONTENT CONTAINERS ========== */
+        .content {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+
+        .contact-info {
+            background-color: #f9f9f9;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        /* Clears the float from profile photo */
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        /* ========== PAGE 2 SPECIFIC STYLES ========== */
+        /* ID selector - different font for page 2 */
+        #page2 {
+            font-family: Verdana, sans-serif;
+        }
+
+        /* Grouping selector - h3 on page 2 is non-bold */
+        #page2 h3 {
+            font-weight: normal;
+        }
+
+        /* ========== PAGE 3 SPECIFIC STYLES ========== */
+        /* ID selector - different font for page 3 */
+        #page3 {
+            font-family: Arial, sans-serif;
+            background-image: url('https://via.placeholder.com/1200x800/e8f4f8/cccccc?text=Background');
+            background-size: cover;
+        }
+
+        /* Grouping selector - h3 on page 3 is non-fat (non-bold) */
+        #page3 h3 {
+            font-weight: normal;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            margin-top: 30px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<!-- ID selector for "top" anchor -->
+<body id="top">
+
+    <!-- ========== NAVIGATION ========== -->
+    <nav>
+        <ul>
+            <!-- Anchor links with Top/Bottom in bold -->
+            <li><a href="#top" class="bold-link" title="Go to top of page">Top</a></li>
+            <li><a href="#page2" title="View my hobbies">Page 2: Hobbies</a></li>
+            <li><a href="#page3" title="View my favorite movies">Page 3: Favorite Movies</a></li>
+            <li><a href="#bottom" class="bold-link" title="Go to bottom of page">Bottom</a></li>
+        </ul>
+    </nav>
+
+    <!-- ========== PAGE 1: HOME PAGE ========== -->
+    <div class="content clearfix">
+        <h1>Makan Mbodi - Personal CV</h1>
+        
+        <!-- Profile photo with float left -->
+        <img src="c:\Users\mbodi\Downloads\Snapchat-2018966339.jpg" 
+             alt="Profile photo of Makan Mbodi" 
+             class="profile-photo"
+             title="Makan Mbodi - Computer Science Student">
+        
+        <h2>Personal Information</h2>
+        <!-- First paragraph - para1 class -->
+        <p class="para1">My name is Makan Mbodi, and I was born on October 21, 1985, in Vancouver, British Columbia, Canada. Currently, I am single and fully dedicated to pursuing my academic and professional goals in the field of computer science. I believe in continuous learning and self-improvement, which has shaped my educational journey and career aspirations.</p>
+        
+        <div class="contact-info">
+            <h3>Contact Details</h3>
+            <!-- Bulleted list -->
+            <ul class="content-list">
+                <li><strong>Telephone:</strong> +1 (780) 555-0123</li>
+                <li><strong>Email:</strong> <a href="mailto:makan.mbodi@email.com" title="Send me an email">makan.mbodi@email.com</a></li>
+                <li><strong>Facebook:</strong> <a href="https://facebook.com" target="_blank" title="Visit my Facebook profile">fb.com/makanmbodi</a></li>
+                <li><strong>Instagram:</strong> <a href="https://instagram.com" target="_blank" title="Follow me on Instagram">@makan.bl</a></li>
+                <li><strong>Address:</strong> 123 University Avenue, Grande Prairie, AB T8V 4C4, Canada</li>
+            </ul>
+        </div>
+
+        <h2>Personal Skills and Qualities</h2>
+        <!-- Second paragraph - para2 class with no-indent class (removes red line) -->
+        <p class="para2 no-indent">As a computer science student, I have developed a diverse set of soft skills that complement my technical abilities. These personal qualities enable me to work effectively in team environments and adapt to various challenging situations in both academic and professional settings.</p>
+        
+        <!-- Numbered list with lowercase letters -->
+        <ol>
+            <li><strong>Problem-Solving:</strong> I possess strong analytical thinking skills and can break down complex problems into manageable components</li>
+            <li><strong>Communication:</strong> Excellent verbal and written communication abilities, capable of explaining technical concepts to non-technical audiences</li>
+            <li><strong>Time Management:</strong> Highly organized with the ability to prioritize tasks and meet deadlines consistently</li>
+            <li><strong>Adaptability:</strong> Quick to learn new technologies and adjust to changing project requirements</li>
+            <li><strong>Teamwork:</strong> Collaborative mindset with experience working in diverse team environments</li>
+            <li><strong>Creativity:</strong> Innovative approach to solving problems and developing user-friendly solutions</li>
+        </ol>
+
+        <!-- Image with green border -->
+        <img src="c:\Users\mbodi\Downloads\josh-calabrese-Ev1XqeVL2wI-unsplash.jpg" 
+             alt="Teamwork illustration" 
+             class="img-green"
+             title="Collaboration and teamwork">
+
+        <h2>Education</h2>
+        <!-- Third paragraph - para3 class -->
+        <p class="para3">My educational journey has been focused on building a strong foundation in computer science and technology. I have consistently pursued excellence in my academic endeavors while also participating in various extracurricular activities that have enriched my learning experience.</p>
+        
+        <ul class="content-list">
+            <li><strong>Grande Prairie Regional College (2021-Present):</strong> Currently pursuing Bachelor of Science in Computer Science, Expected graduation: May 2026, GPA: 3.8/4.0</li>
+            <li><strong>Central High School, Vancouver (2018-2021):</strong> High School Diploma with Honors, Focus on Mathematics and Sciences, GPA: 3.9/4.0</li>
+            <li><strong>Key Courses:</strong> Data Structures, Algorithms, Web Development, Database Systems, Software Engineering, Operating Systems</li>
+        </ul>
+
+        <!-- Image with blue border -->
+        <img src="c:\Users\mbodi\Downloads\kimberly-farmer-lUaaKCUANVI-unsplash.jpg" 
+             alt="Education and learning" 
+             class="img-blue"
+             title="Academic achievements">
+
+        <h2>Professional Knowledge and Skills</h2>
+        <p class="para1">Throughout my academic career, I have developed comprehensive technical knowledge across multiple domains of computer science. My proficiency spans programming languages, web technologies, database management, and software development methodologies, preparing me for diverse challenges in the technology industry.</p>
+        
+        <h3>Programming and Development</h3>
+        <ul class="content-list">
+            <li><strong>Programming Languages:</strong> Python (Advanced), Java (Intermediate), C++ (Intermediate), JavaScript (Advanced), HTML/CSS (Advanced)</li>
+            <li><strong>Web Development:</strong> React, Node.js, Express.js, RESTful APIs, responsive design principles</li>
+            <li><strong>Database:</strong> MySQL, PostgreSQL, MongoDB - proficient in database design and SQL queries</li>
+            <li><strong>Tools & Technologies:</strong> Git, Docker, VS Code, Linux, Agile methodologies</li>
+        </ul>
+
+        <h3>Language Proficiency</h3>
+        <ul class="content-list">
+            <li><strong>English:</strong> Native speaker with excellent written and verbal communication skills</li>
+            <li><strong>French:</strong> Intermediate level (B1) - completed DELF B1 certification in June 2023</li>
+            <li><strong>Spanish:</strong> Basic level (A2) - currently enrolled in evening classes</li>
+        </ul>
+
+        <p class="para2 no-indent">My commitment to professional development is demonstrated through various certifications and continuous learning initiatives. I believe that staying current with emerging technologies and industry best practices is essential for success in the rapidly evolving field of computer science.</p>
+    </div>
+
+    <!-- ========== PAGE 2: HOBBIES ========== -->
+    <!-- ID selector for page2 - different font family -->
+    <div class="content" id="page2">
+        <h1>My Hobbies and Interests</h1>
+        
+        <nav>
+            <ul>
+                <li><a href="#top" class="bold-link" title="Return to top">Top</a></li>
+                <li><a href="#top" title="Back to home page">Page 1: Home</a></li>
+                <!-- Link to specific location within page 3 -->
+                <li><a href="#movies-section" title="Jump to movies section">Movies Section (Page 3)</a></li>
+                <li><a href="#bottom" class="bold-link" title="Go to bottom">Bottom</a></li>
+            </ul>
+        </nav>
+
+        <h2>Photography</h2>
+        <p class="para1">Photography has been my passion for over five years. I specialize in landscape and urban photography, capturing the beauty of natural environments and architectural marvels. My work focuses on finding unique perspectives and playing with light to create compelling visual narratives.</p>
+        
+        <!-- Image with purple border -->
+        <img src="c:\Users\mbodi\Downloads\hudson-hintze-pzgn0feLJwg-unsplash.jpg" 
+             alt="Landscape photography example" 
+             class="img-purple"
+             title="My landscape photography work">
+        
+        <p class="para2 no-indent">I regularly share my photography portfolio on Instagram where I have built a community of fellow photography enthusiasts. You can view my work at <a href="https://instagram.com" target="_blank" title="View my photography portfolio">instagram.com/makan_photography</a>. My recent project focused on documenting the changing seasons in the Canadian Rockies.</p>
+
+        <h2>Coding Personal Projects</h2>
+        <p class="para3">Beyond my academic coursework, I dedicate significant time to developing personal coding projects. These projects allow me to explore new technologies, experiment with different programming paradigms, and build practical applications that solve real-world problems.</p>
+        
+        <!-- h3 on page2 is non-bold (font-weight: normal) -->
+        <h3>Notable Projects</h3>
+        <ol>
+            <li><strong>Task Management Web App:</strong> Built with React and Node.js, featuring user authentication. Source code available on <a href="https://github.com" target="_blank" title="View project on GitHub">GitHub</a></li>
+            <li><strong>Weather Forecasting Tool:</strong> Python application that uses machine learning to predict local weather patterns with 85% accuracy</li>
+            <li><strong>Portfolio Website:</strong> Responsive personal portfolio showcasing my projects and skills</li>
+        </ol>
+
+        <!-- Image with orange border -->
+        <img src="c:\Users\mbodi\Downloads\chris-ried-ieic5Tq8YMk-unsplash.jpg" 
+             alt="Coding illustration" 
+             class="img-orange"
+             title="Personal coding projects">
+
+        <h2>Hiking and Outdoor Activities</h2>c:\Users\mbodi\Downloads\chris-ried-ieic5Tq8YMk-unsplash.jpg
+        <p class="para1">Living near the Canadian Rockies has instilled in me a deep appreciation for outdoor activities. Hiking combines my love for photography with physical fitness and mental wellness. I regularly explore mountain trails, documenting my adventures and promoting environmental conservation.</p>
+        
+        <!-- Image as a link (external link) -->
+        <a href="https://www.nationalgeographic.com/travel" target="_blank" title="Explore hiking destinations">
+            <img src="c:\Users\mbodi\Downloads\holly-mandarich-7MrXw_o7Eo4-unsplash.jpg" 
+                 alt="Mountain hiking" 
+                 class="img-red"
+                 title="Click to explore hiking destinations">
+        </a>
+        
+        <p class="para2 no-indent">My hiking experiences have taught me valuable lessons about perseverance, planning, and respect for nature. I maintain a hiking blog where I share trail recommendations and safety tips with fellow outdoor enthusiasts.</p>
+
+        <h2>Reading and Continuous Learning</h2>
+        <p class="para3">I am an avid reader with interests spanning technology, science fiction, and personal development. Reading helps me stay informed about industry trends and expand my perspective on various subjects. I participate in online book clubs and regularly contribute to discussions on literature and technology.</p>
+        
+        <ul class="content-list">
+            <li><strong>Technical Books:</strong> Clean Code by Robert Martin, Design Patterns by Gang of Four</li>
+            <li><strong>Science Fiction:</strong> Foundation series by Isaac Asimov, The Expanse series</li>
+            <li><strong>Personal Development:</strong> Atomic Habits by James Clear, Deep Work by Cal Newport</li>
+        </ul>
+
+        <img src="c:\Users\mbodi\Downloads\christin-hume-k2Kcwkandwg-unsplash.jpg" 
+             alt="Books and reading" 
+             class="img-blue"
+             title="My reading collection">
+    </div>
+
+    <!-- ========== PAGE 3: FAVORITE MOVIES ========== -->
+    <!-- ID selector for page3 - different font family and background image -->
+    <div class="content" id="page3">
+        <!-- Specific location anchor within page 3 -->
+        <h1 id="movies-section">Favorite Movies</h1>
+        
+        <nav>
+            <ul>
+                <li><a href="#top" class="bold-link" title="Go to top">Top</a></li>
+                <li><a href="#top" title="Return to home page">Page 1: Home</a></li>
+                <li><a href="#page2" title="View hobbies page">Page 2: Hobbies</a></li>
+                <li><a href="#bottom" class="bold-link" title="Go to bottom">Bottom</a></li>
+            </ul>
+        </nav>
+
+        <h2>Science Fiction Masterpieces</h2>
+        <p class="para1">As a computer science student, I am naturally drawn to science fiction films that explore the intersection of technology, humanity, and the future. These films not only entertain but also provoke thought about the ethical implications of technological advancement.</p>
+
+        <!-- h3 on page3 is non-fat (font-weight: normal) -->
+        <h3>The Matrix (1999)</h3>
+        <img src="c:\Users\mbodi\Downloads\markus-spiske-iar-afB0QQw-unsplash.jpg" 
+             alt="The Matrix movie theme" 
+             class="img-purple"
+             title="The Matrix - groundbreaking sci-fi">
+        
+        <p class="para2 no-indent">This groundbreaking film directed by the Wachowskis revolutionized science fiction cinema with its innovative visual effects and philosophical depth. Available on <a href="https://amazon.com" target="_blank" title="Watch The Matrix">Amazon Prime Video</a> and <a href="https://netflix.com" target="_blank" title="Stream The Matrix">Netflix</a>. Genre: Science Fiction, Action. Year: 1999.</p>
+
+        <h3>Interstellar (2014)</h3>
+        <p class="para3">Christopher Nolan's epic space exploration film combines stunning visuals with scientifically accurate portrayals of black holes and relativity. Available on <a href="https://paramount.com" target="_blank" title="Watch Interstellar">Paramount+</a>. Genre: Science Fiction, Drama, Adventure. Year: 2014.</p>
+        
+        <img src="c:\Users\mbodi\Downloads\anshul-jain-BVpQDSxBjGc-unsplash.jpg" 
+             alt="Interstellar space theme" 
+             class="img-orange"
+             title="Interstellar - space exploration">
+
+        <h2>Inspirational Dramas</h2>
+        <p class="para1">Beyond science fiction, I appreciate films that tell compelling human stories about perseverance, innovation, and the pursuit of excellence. These movies inspire me in my own academic and professional journey.</p>
+
+        <h3>The Social Network (2010)</h3>
+        <p class="para2 no-indent">David Fincher's film about the founding of Facebook provides fascinating insights into startup culture and programming. Available on <a href="https://netflix.com" target="_blank" title="Stream The Social Network">Netflix</a>. Genre: Biography, Drama. Year: 2010.</p>
+
+        <img src="c:\Users\mbodi\Downloads\panos-sakalakis-GaUF0znKwfA-unsplash.jpg" 
+             alt="The Social Network theme" 
+             class="img-red"
+             title="The Social Network - startup story">
+
+        <h3>Good Will Hunting (1997)</h3>
+        <p class="para3">This touching drama explores themes of genius, trauma, and personal growth. Watch on <a href="https://hulu.com" target="_blank" title="Stream Good Will Hunting">Hulu</a>. Genre: Drama, Romance. Year: 1997.</p>
+
+        <h2>Action and Adventure</h2>
+        <p class="para1">Sometimes I enjoy films that offer pure entertainment and spectacular action sequences. These movies provide a perfect escape and showcase incredible cinematography and stunt work.</p>
+
+        <h3>Inception (2010)</h3>
+        <img src="c:\Users\mbodi\Downloads\ash-amplifies-LiLPRqxWI9I-unsplash.jpg" 
+             alt="Inception dream layers" 
+             class="img-green"
+             title="Inception - dream within a dream">
+        
+        <p class="para2 no-indent">Another Christopher Nolan masterpiece, Inception takes viewers through multiple layers of dreams in a mind-bending heist thriller. Stream on <a href="https://hbomax.com" target="_blank" title="Watch Inception">HBO Max</a>. Genre: Action, Sci-Fi, Thriller. Year: 2010.</p>
+
+        <ol>
+            <li><strong>Favorite aspect:</strong> The multi-layered narrative structure</li>
+            <li><strong>Memorable scene:</strong> The rotating hallway fight sequence</li>
+            <li><strong>Impact:</strong> Made me think more deeply about reality and perception</li>
+        </ol>
+
+        <img src="c:\Users\mbodi\Downloads\panos-sakalakis-GaUF0znKwfA-unsplash.jpg" 
+             alt="Cinema and movies" 
+             class="img-blue"
+             title="Love for cinema">
+
+        <p class="para3">These films have shaped my perspective on technology, creativity, and human potential. They remind me why I chose to study computer science and inspire me to create meaningful technological solutions.</p>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <!-- ID selector for "bottom" anchor -->
+    <footer id="bottom">
+        <p>&copy; 2026 Makan Mbodi. All rights reserved.</p>
+        <p><a href="#top" style="color: white; font-weight: bold;">Back to Top</a></p>
+    </footer>
+
+</body>
+</html>
